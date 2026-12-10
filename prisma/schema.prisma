@@ -17,7 +17,7 @@ model app {
   price          Decimal        @db.Decimal(10, 2)
   release_date   DateTime       @db.Date
   is_available   Boolean        @default(true)
-  rating         Decimal        @default(0)
+  rating         Decimal?       @db.Decimal(1, 2)
   app            app?           @relation("appToapp", fields: [parent_game_id], references: [app_id], onDelete: NoAction, onUpdate: NoAction)
   other_app      app[]          @relation("appToapp")
   publisher      publisher      @relation(fields: [publisher_id], references: [publisher_id], onDelete: NoAction, onUpdate: NoAction)
